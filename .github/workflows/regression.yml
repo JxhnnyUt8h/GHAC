@@ -1,0 +1,30 @@
+name: GHAC regression tests
+on:
+  push:
+    branches: [main]
+    paths: ['**.ps1', '**.cmd', '.github/workflows/regression.yml']
+  pull_request:
+    branches: [main]
+    paths: ['**.ps1', '**.cmd', '.github/workflows/regression.yml']
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: windows-2025
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          persist-credentials: false
+      - name: Windows PowerShell 5.1 x64
+        shell: powershell
+        run: |
+          if ($PSVersionTable.PSVersion.ToString(2) -ne '5.1' -or -not [Environment]::Is64BitProcess) { throw 'Expected Desktop 5.1 x64' }
+          .\tests\Run-Tests.ps1
+          exit 0
+      - name: PowerShell 7 x64
+        shell: pwsh
+        run: |
+          if ($PSVersionTable.PSVersion.Major -ne 7 -or -not [Environment]::Is64BitProcess) { throw 'Expected PowerShell 7 x64' }
+          .\tests\Run-Tests.ps1
+          exit 0

@@ -1,0 +1,13 @@
+# Local GHAC diagnostic packages and working directories
+GHAC-Windows-Diagnostic-Logs-*/
+*.zip
+*.cab
+*.evtx
+*.dmp
+*.log
+
+# Loose files taken out of a report. They can hold names, serials and addresses.
+# To track a legitimate file of these types, use git add -f or add an exception.
+*.csv
+*.txt
+*.json

@@ -1,0 +1,3 @@
+# Release files have published SHA-256 values. Never convert their line endings.
+*.ps1 -text
+*.cmd -text
